@@ -1,0 +1,1144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --carousel-card-w: min(86vw, 332px);
+  --carousel-gap: 12px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --carousel-card-w: min(72vw, 460px);
+    --carousel-gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --carousel-card-w: min(56vw, 520px);
+    --carousel-gap: 28px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  background-color: #07136b;
+  color: #f8fafc;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   COBALT Y2K EDITORIAL + LIQUID GLASS DESIGN SYSTEM
+   (Persis mengikuti referensi Portfolio 2026 Cobalt Blue + Liquid Glass)
+   ========================================================================== */
+
+/* Latar utama Cobalt Blue Menyatu di Seluruh Halaman (Default / Light Mode) */
+.cobalt-stage-bg {
+  background-color: #1331a8;
+  background-image:
+    radial-gradient(75% 45% at 50% 14%, rgba(56, 189, 248, 0.28) 0%, rgba(15, 35, 140, 0) 75%),
+    radial-gradient(70% 45% at 50% 52%, rgba(37, 99, 235, 0.32) 0%, rgba(15, 35, 140, 0) 75%),
+    radial-gradient(75% 50% at 50% 88%, rgba(59, 130, 246, 0.28) 0%, rgba(15, 35, 140, 0) 75%),
+    linear-gradient(180deg, #0b1c7c 0%, #1332ab 35%, #173bc0 70%, #1b43cc 100%);
+}
+
+/* ==========================================================================
+   DARK MODE: BIRU -> HITAM | PUTIH -> BIRU | HITAM -> PUTIH
+   ========================================================================== */
+html.dark body {
+  background-color: #05070e;
+  color: #93c5fd;
+}
+
+html.dark .cobalt-stage-bg {
+  background-color: #05070e;
+  background-image:
+    radial-gradient(75% 45% at 50% 14%, rgba(37, 99, 235, 0.16) 0%, rgba(5, 7, 14, 0) 72%),
+    radial-gradient(70% 45% at 50% 52%, rgba(29, 78, 216, 0.14) 0%, rgba(5, 7, 14, 0) 72%),
+    radial-gradient(75% 50% at 50% 88%, rgba(37, 99, 235, 0.15) 0%, rgba(5, 7, 14, 0) 75%),
+    linear-gradient(180deg, #03040a 0%, #070a14 40%, #090d1a 75%, #05070e 100%);
+}
+
+html.dark .touch-reveal-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.28) 1px, transparent 1px),
+    linear-gradient(to right, rgba(96, 165, 250, 0.55) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.55) 1.5px, transparent 1.5px);
+}
+
+/* Meja Cutting-Mat: Biru -> Hitam, Garis Putih -> Biru */
+html.dark .cutting-mat-surface {
+  background-color: #070a12 !important;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.22) 1px, transparent 1px),
+    radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.14), transparent 70%) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+html.dark .ruler-ticks-top {
+  background-image: repeating-linear-gradient(90deg,
+      rgba(96, 165, 250, 0.72) 0px,
+      rgba(96, 165, 250, 0.72) 1.5px,
+      transparent 1.5px,
+      transparent 7px);
+}
+
+html.dark .ruler-ticks-side {
+  background-image: repeating-linear-gradient(180deg,
+      rgba(96, 165, 250, 0.72) 0px,
+      rgba(96, 165, 250, 0.72) 1.5px,
+      transparent 1.5px,
+      transparent 7px);
+}
+
+/* Kertas Bio & Sticky Note: Putih -> Biru Cobalt, Teks Hitam -> Putih */
+html.dark .desk-paper-glass {
+  background-color: #1436b5 !important;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(59, 130, 246, 0.45) 0%, transparent 70%),
+    linear-gradient(135deg, #1b43cc 0%, #1331a8 55%, #0e2585 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(147, 197, 253, 0.55) !important;
+  box-shadow:
+    -10px 18px 34px rgba(0, 0, 0, 0.75),
+    0 4px 16px rgba(37, 99, 235, 0.32),
+    inset 0 1px 1px rgba(147, 197, 253, 0.6) !important;
+}
+
+html.dark .desk-paper-glass h2,
+html.dark .desk-paper-glass p,
+html.dark .desk-paper-glass span {
+  color: #ffffff !important;
+}
+
+html.dark .desk-paper-glass .desk-paper-muted {
+  color: #bfdbfe !important;
+}
+
+html.dark .desk-paper-glass .desk-paper-divider {
+  border-color: rgba(147, 197, 253, 0.45) !important;
+}
+
+html.dark .desk-sticky-back {
+  background-color: #102a8f !important;
+  border-color: rgba(147, 197, 253, 0.4) !important;
+}
+
+/* Buku Contact*: Putih -> Biru Cobalt, Teks Hitam -> Putih */
+html.dark .lined-note-paper {
+  background-color: #1436b5 !important;
+  background-image:
+    linear-gradient(125deg, rgba(59, 130, 246, 0.35) 0%, rgba(14, 37, 133, 0.55) 100%),
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 23px,
+      rgba(147, 197, 253, 0.32) 23px,
+      rgba(147, 197, 253, 0.32) 24px) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 24px 48px -10px rgba(0, 0, 0, 0.85),
+    inset 0 1px 2px rgba(147, 197, 253, 0.55) !important;
+}
+
+html.dark .lined-note-paper h3,
+html.dark .lined-note-paper a {
+  color: #ffffff !important;
+}
+
+html.dark .lined-note-paper a:hover {
+  color: #93c5fd !important;
+}
+
+html.dark .lined-note-paper span,
+html.dark .lined-note-paper p {
+  color: #dbeafe !important;
+}
+
+html.dark .desk-notebook-teeth {
+  fill: #1436b5 !important;
+}
+
+/* ID Card: Putih -> Biru Cobalt, Teks -> Putih, Stiker Smiley: Hitam -> Putih */
+html.dark .desk-id-card {
+  background: linear-gradient(180deg, #1b43cc 0%, #1331a8 55%, #0e2585 100%) !important;
+  border-color: rgba(147, 197, 253, 0.6) !important;
+}
+
+html.dark .desk-id-card p {
+  color: #ffffff !important;
+}
+
+html.dark .desk-id-slot {
+  background-color: #070a12 !important;
+  border-color: rgba(96, 165, 250, 0.6) !important;
+}
+
+html.dark .desk-smiley {
+  background-color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+html.dark .desk-smiley svg circle,
+html.dark .desk-smiley svg path {
+  stroke: #1331a8 !important;
+}
+
+html.dark .desk-smiley svg ellipse {
+  fill: #1331a8 !important;
+}
+
+/* Torn Paper "THE SOFTWARES": Putih -> Biru, Teks -> Putih */
+html.dark .desk-torn-label {
+  background: linear-gradient(180deg, #1d4ed8 0%, #1331a8 100%) !important;
+}
+
+html.dark .desk-torn-label span {
+  color: #ffffff !important;
+}
+
+/* Keyboard Mekanikal: Putih -> Biru, Hitam -> Putih */
+html.dark .desk-kbd-shell {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1331a8 55%, #0e2585 100%) !important;
+  border-color: rgba(147, 197, 253, 0.65) !important;
+}
+
+html.dark .desk-kbd-well {
+  background-color: #05070e !important;
+}
+
+html.dark .desk-kbd-white {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #0b1c7c !important;
+}
+
+html.dark .desk-kbd-black {
+  background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%) !important;
+  color: #0b1c7c !important;
+  box-shadow: 0 4px 0 #60a5fa !important;
+}
+
+/* Kartu & Badge Liquid Glass: Biru -> Hitam dengan Border & Glow Biru */
+html.dark .clay-card,
+html.dark .glass-card {
+  background: linear-gradient(145deg,
+      rgba(10, 14, 26, 0.88) 0%,
+      rgba(5, 7, 14, 0.94) 55%,
+      rgba(12, 18, 34, 0.86) 100%) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  box-shadow:
+    0 24px 52px -12px rgba(0, 0, 0, 0.85),
+    0 0 28px -4px rgba(59, 130, 246, 0.25),
+    inset 0 1.5px 2px rgba(96, 165, 250, 0.35) !important;
+}
+
+html.dark .clay-badge {
+  background: rgba(8, 12, 24, 0.85) !important;
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  color: #93c5fd !important;
+}
+
+html.dark .portfolio-glow-text {
+  color: #93c5fd;
+  text-shadow:
+    0 0 18px rgba(59, 130, 246, 0.7),
+    0 0 42px rgba(37, 99, 235, 0.5);
+}
+
+/* TV CRT di Hero: Layar Biru -> Hitam, Casing Putih -> Biru */
+html.dark .crt-tv-shell {
+  background: linear-gradient(145deg, rgba(29, 78, 216, 0.88), rgba(15, 36, 130, 0.92)) !important;
+  border-color: rgba(147, 197, 253, 0.65) !important;
+}
+
+html.dark .crt-tv-screen {
+  background: radial-gradient(circle at 50% 40%, #111827 0%, #05070e 80%) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+
+/* Contact Boarding Pass & Jejaring Dock: Biru -> Hitam + Border Biru */
+html.dark .contact-dark-card {
+  background: linear-gradient(145deg, #0a0e1a 0%, #05070e 55%, #0c1222 100%) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+html.dark .contact-dark-tile {
+  background-color: rgba(15, 23, 42, 0.78) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+
+/* Contact Kartu Pos Kolaborasi: Putih -> Biru Cobalt, Teks Hitam -> Putih */
+html.dark .contact-postcard-paper {
+  background-color: #1331a8 !important;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.28), transparent 55%),
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(147, 197, 253, 0.16) 31px, rgba(147, 197, 253, 0.16) 32px) !important;
+  color: #ffffff !important;
+}
+
+html.dark .contact-postcard-paper h3,
+html.dark .contact-postcard-paper label {
+  color: #ffffff !important;
+}
+
+html.dark .contact-postcard-paper p,
+html.dark .contact-postcard-paper .postcard-muted {
+  color: #dbeafe !important;
+}
+
+html.dark .contact-postcard-paper .postcard-badge {
+  background-color: rgba(5, 7, 14, 0.45) !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  color: #93c5fd !important;
+}
+
+html.dark .contact-postcard-paper input,
+html.dark .contact-postcard-paper textarea {
+  background-color: rgba(5, 7, 14, 0.55) !important;
+  border-color: rgba(147, 197, 253, 0.42) !important;
+  color: #ffffff !important;
+}
+
+html.dark .contact-postcard-paper input::placeholder,
+html.dark .contact-postcard-paper textarea::placeholder {
+  color: rgba(191, 219, 254, 0.65) !important;
+}
+
+html.dark .contact-postcard-paper .postcard-postmark {
+  color: rgba(191, 219, 254, 0.65) !important;
+}
+
+html.dark .contact-postcard-paper button[type="button"] {
+  color: #ffffff !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+}
+
+/* Grid Interaktif yang Hanya Muncul di Sekitar Sentuhan / Kursor */
+.touch-reveal-grid {
+  background-size: 36px 36px, 180px 180px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+    linear-gradient(to right, rgba(165, 243, 252, 0.55) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(165, 243, 252, 0.55) 1.5px, transparent 1.5px);
+  mask-image: radial-gradient(360px circle at var(--ptr-x, -999px) var(--ptr-y, -999px),
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.65) 42%,
+      rgba(0, 0, 0, 0.18) 72%,
+      transparent 100%);
+  -webkit-mask-image: radial-gradient(360px circle at var(--ptr-x, -999px) var(--ptr-y, -999px),
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.65) 42%,
+      rgba(0, 0, 0, 0.18) 72%,
+      transparent 100%);
+}
+
+/* Animasi Dekorasi Latar Per-Seksi (Tetap Menyatu Tanpa Sekat) */
+@keyframes radarSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  animation: radarSpin 38s linear infinite;
+}
+
+@keyframes sonarPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.65);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-sonar-pulse {
+  animation: sonarPulse 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes auroraDrift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.08) rotate(4deg);
+  }
+}
+
+.animate-aurora-drift {
+  animation: auroraDrift 11s ease-in-out infinite;
+}
+
+/* Garis kisi blueprint tipis di tengah layar (menyatu tanpa kotak terpisah) */
+.blueprint-grid {
+  background: transparent;
+}
+
+/* Alas Meja Cutting-Mat Blueprint (Kotak Meja Kerja Desainer dengan Kisi Blueprint & Penggaris) */
+.cutting-mat-surface {
+  background-color: #1f4aa2;
+  background-size: 34px 34px, 170px 170px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.46) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.46) 1.5px, transparent 1.5px);
+  box-shadow:
+    inset 0 0 90px rgba(7, 18, 78, 0.65),
+    0 32px 72px -16px rgba(2, 6, 38, 0.85);
+}
+
+/* Penggaris milimeter di tepi atas cutting-mat */
+.ruler-ticks-top {
+  background-image: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.65) 0px,
+      rgba(255, 255, 255, 0.65) 1.5px,
+      transparent 1.5px,
+      transparent 7px);
+}
+
+/* Penggaris milimeter di tepi kiri & kanan cutting-mat */
+.ruler-ticks-side {
+  background-image: repeating-linear-gradient(180deg,
+      rgba(255, 255, 255, 0.65) 0px,
+      rgba(255, 255, 255, 0.65) 1.5px,
+      transparent 1.5px,
+      transparent 7px);
+}
+
+/* Kertas Tekstur Putih Realistis di atas Meja Blueprint */
+.desk-paper-glass {
+  background-color: #eef2f6;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 70%),
+    linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 55%, #d9e0e8 100%);
+  color: #1e2229;
+  box-shadow:
+    -10px 18px 32px rgba(6, 15, 58, 0.48),
+    0 4px 12px rgba(6, 15, 58, 0.25),
+    inset 0 1px 1px #ffffff;
+}
+
+/* Map Folder Manila "PORTOFOLIO." */
+.desk-folder-board {
+  background: linear-gradient(145deg,
+      #d2b086 0%,
+      #bd9668 48%,
+      #a57e50 100%);
+  border: 1.5px solid rgba(245, 224, 194, 0.65);
+  box-shadow:
+    -14px 24px 44px rgba(5, 12, 52, 0.65),
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -4px 12px rgba(69, 44, 14, 0.35);
+}
+
+/* Kertas Catatan Bergaris untuk Kartu Contact* */
+.lined-note-paper {
+  background-color: #e6ebf1;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.7) 0%, rgba(195, 205, 218, 0.45) 100%),
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 23px,
+      rgba(148, 163, 184, 0.45) 23px,
+      rgba(148, 163, 184, 0.45) 24px);
+  color: #0f172a;
+  box-shadow:
+    0 24px 48px -10px rgba(3, 8, 52, 0.72),
+    inset 0 1px 2px #ffffff;
+}
+
+/* Animasi Ayunan Lanyard ID Card & Floating Desk Objects */
+@keyframes lanyardSwing {
+
+  0%,
+  100% {
+    transform: rotate(8.5deg) translateY(0px);
+  }
+
+  50% {
+    transform: rotate(6.2deg) translateY(-4px);
+  }
+}
+
+.animate-lanyard-swing {
+  transform-origin: 55% -15%;
+  animation: lanyardSwing 5.5s ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+
+  0%,
+  100% {
+    transform: rotate(-16.5deg) translateY(0px);
+  }
+
+  50% {
+    transform: rotate(-15.2deg) translateY(-6px);
+  }
+}
+
+.animate-phone-float {
+  animation: phoneFloat 6.2s ease-in-out infinite;
+}
+
+@keyframes qrScanLaser {
+
+  0%,
+  100% {
+    top: 8%;
+    opacity: 0.85;
+  }
+
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+}
+
+.animate-qr-laser {
+  animation: qrScanLaser 2.8s ease-in-out infinite;
+}
+
+/* Efek cahaya pelangi / prisma lembut di tepi layar */
+.prism-flare {
+  background: linear-gradient(135deg,
+      rgba(255, 94, 168, 0.55) 0%,
+      rgba(253, 224, 71, 0.45) 35%,
+      rgba(56, 189, 248, 0.55) 70%,
+      transparent 100%);
+  filter: blur(22px);
+}
+
+/* Tipografi Portfolio 2026 bercahaya (glowing editorial serif & script) */
+.portfolio-glow-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.65),
+    0 0 38px rgba(147, 197, 253, 0.65),
+    0 0 68px rgba(59, 130, 246, 0.45);
+}
+
+.year-pink-text {
+  color: #f0abfc;
+  text-shadow:
+    0 0 16px rgba(240, 171, 252, 0.55),
+    0 0 34px rgba(217, 70, 239, 0.35);
+}
+
+/* Kartu Liquid Glass Cobalt */
+.clay-card,
+.glass-card {
+  background: linear-gradient(145deg,
+      rgba(30, 64, 175, 0.42) 0%,
+      rgba(15, 32, 118, 0.54) 55%,
+      rgba(23, 47, 156, 0.38) 100%);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border-radius: 1.75rem;
+  border: 1.5px solid rgba(191, 219, 254, 0.38);
+  box-shadow:
+    0 24px 52px -12px rgba(3, 7, 46, 0.65),
+    0 0 28px -4px rgba(96, 165, 250, 0.22),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
+    inset 0 -2px 12px rgba(56, 189, 248, 0.2);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s;
+}
+
+.clay-card:hover,
+.glass-card:hover {
+  transform: translateY(-4px) scale(1.006);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 28px 60px -10px rgba(3, 7, 46, 0.78),
+    0 0 36px rgba(147, 197, 253, 0.38),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 16px rgba(96, 165, 250, 0.32);
+}
+
+/* Navbar Liquid Glass */
+.clay-nav,
+.glass-nav {
+  background: linear-gradient(135deg,
+      rgba(15, 35, 130, 0.62) 0%,
+      rgba(28, 60, 190, 0.45) 100%);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1.5px solid rgba(191, 219, 254, 0.42);
+  box-shadow:
+    0 18px 38px -10px rgba(3, 7, 46, 0.6),
+    0 0 24px rgba(96, 165, 250, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65);
+}
+
+/* Input Liquid Glass */
+.clay-inset {
+  background: rgba(8, 20, 92, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(147, 197, 253, 0.34);
+  border-radius: 1.1rem;
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 8px rgba(2, 6, 40, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(255, 255, 255, 0.12);
+  transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-inset:focus-within,
+.clay-inset:focus {
+  outline: none;
+  border-color: #f0abfc;
+  box-shadow:
+    inset 0 3px 8px rgba(2, 6, 40, 0.5),
+    0 0 0 4px rgba(240, 171, 252, 0.22),
+    0 0 18px rgba(147, 197, 253, 0.35);
+}
+
+/* Tombol Utama Liquid Glass */
+.clay-btn-primary {
+  background: linear-gradient(135deg,
+      rgba(96, 165, 250, 0.55) 0%,
+      rgba(37, 99, 235, 0.72) 50%,
+      rgba(240, 171, 252, 0.52) 100%);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 1.1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 14px 28px -6px rgba(4, 9, 56, 0.65),
+    0 0 22px rgba(147, 197, 253, 0.38),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(29, 78, 216, 0.45);
+  transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-btn-primary:hover {
+  background: linear-gradient(135deg,
+      rgba(147, 197, 253, 0.7) 0%,
+      rgba(59, 130, 246, 0.82) 50%,
+      rgba(240, 171, 252, 0.68) 100%);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 18px 34px -6px rgba(4, 9, 56, 0.75),
+    0 0 28px rgba(240, 171, 252, 0.5),
+    inset 0 2px 3px #ffffff;
+}
+
+.clay-btn-primary:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Tombol Sekunder Liquid Glass ("Table of contents" pill style) */
+.clay-btn-secondary {
+  background: rgba(15, 36, 138, 0.46);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  color: #f8fafc;
+  font-weight: 600;
+  border-radius: 1.1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 12px 24px -6px rgba(3, 8, 52, 0.55),
+    0 0 16px rgba(147, 197, 253, 0.18),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.65);
+  transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-btn-secondary:hover {
+  background: rgba(37, 99, 235, 0.58);
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 14px 28px -6px rgba(3, 8, 52, 0.68),
+    0 0 22px rgba(191, 219, 254, 0.38),
+    inset 0 1.5px 2px #ffffff;
+}
+
+/* Badge & Kotak Ikon Liquid Glass */
+.clay-badge,
+.glass-badge {
+  background: rgba(15, 36, 138, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(191, 219, 254, 0.52);
+  color: #e0f2fe;
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px -4px rgba(3, 8, 52, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.clay-icon-box {
+  background: linear-gradient(135deg,
+      rgba(96, 165, 250, 0.32),
+      rgba(30, 58, 138, 0.62));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1.15rem;
+  border: 1.5px solid rgba(191, 219, 254, 0.55);
+  color: #e0f2fe;
+  box-shadow:
+    0 10px 22px -4px rgba(3, 8, 52, 0.55),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.7);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-modal,
+.glass-modal {
+  background: linear-gradient(145deg,
+      rgba(15, 34, 128, 0.88) 0%,
+      rgba(8, 18, 82, 0.94) 100%);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border-radius: 2rem;
+  border: 2px solid rgba(191, 219, 254, 0.55);
+  color: #f8fafc;
+  box-shadow:
+    0 36px 72px -12px rgba(2, 5, 36, 0.88),
+    0 0 42px rgba(96, 165, 250, 0.32),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+}
+
+/* Text Gradient & Specular Sweep */
+.text-gradient-sky {
+  background: linear-gradient(135deg, #ffffff 10%, #bae6fd 52%, #f0abfc 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.specular-sweep {
+  pointer-events: none;
+  position: absolute;
+  inset: 0px;
+  transform: translate(-110%) skew(-12deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent);
+}
+
+.group:hover .specular-sweep {
+  transform: translate(110%) skew(-12deg);
+}
+
+/* Retro CRT Television Frame (Liquid Glass + Silver Chrome Y2K TV) */
+.crt-tv-shell {
+  background: linear-gradient(145deg,
+      rgba(241, 245, 249, 0.88) 0%,
+      rgba(191, 219, 254, 0.72) 48%,
+      rgba(148, 163, 184, 0.82) 100%);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-radius: 22px;
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 48px -10px rgba(4, 9, 58, 0.75),
+    0 0 28px rgba(147, 197, 253, 0.42),
+    inset 0 2px 4px #ffffff,
+    inset 0 -4px 10px rgba(30, 58, 138, 0.35);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crt-tv-shell:hover {
+  box-shadow:
+    0 30px 60px -10px rgba(4, 9, 58, 0.85),
+    0 0 40px rgba(240, 171, 252, 0.55),
+    inset 0 2px 6px #ffffff;
+}
+
+.crt-tv-screen {
+  background:
+    radial-gradient(circle at 50% 38%, #2563eb 0%, #1128a8 58%, #07126e 100%);
+  border-radius: 18px;
+  border: 2.5px solid rgba(191, 219, 254, 0.75);
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.55),
+    inset 0 2px 12px rgba(147, 197, 253, 0.55),
+    0 2px 8px rgba(15, 23, 42, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-tv-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      transparent 50%),
+    repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 3px);
+  pointer-events: none;
+}
+
+/* Nimbus Liquid Glass Navbar */
+.nimbus-nav {
+  --n-tint: rgba(15, 36, 138, 0.45);
+  --n-fg: #ffffff;
+  --n-fg-soft: rgba(219, 234, 254, 0.78);
+  --n-fg-hover: #f0abfc;
+  --n-rim: rgba(191, 219, 254, 0.55);
+  position: relative;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  isolation: isolate;
+  user-select: none;
+}
+
+.nimbus-glass {
+  position: absolute;
+  inset: 0px;
+  border-radius: inherit;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--n-tint);
+  backdrop-filter: blur(14px) saturate(1.35) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1.5px var(--n-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 12px 30px -12px rgba(4, 9, 52, 0.65);
+}
+
+.nimbus-water {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.nimbus-nav[data-gl='off'] .nimbus-water {
+  display: none;
+}
+
+.nimbus-drop {
+  display: none;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0px;
+  border-radius: 9999px;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform, width;
+  background:
+    radial-gradient(120% 140% at 30% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, rgba(96, 165, 250, 0.48), rgba(240, 171, 252, 0.36));
+  box-shadow:
+    rgba(255, 255, 255, 0.75) 0px 1px 1.5px inset,
+    rgba(56, 189, 248, 0.35) 0px -2px 6px inset,
+    rgba(191, 219, 254, 0.5) 0px 0px 0px 1px inset;
+}
+
+.nimbus-nav[data-gl='off'] .nimbus-drop {
+  display: block;
+}
+
+.nimbus-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0px 12px;
+  border: 0px;
+  border-radius: 9999px;
+  background: none;
+  color: var(--n-fg-soft);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.nimbus-item:hover {
+  color: var(--n-fg-hover);
+}
+
+.nimbus-item[aria-current='page'] {
+  color: var(--n-fg);
+}
+
+.nv-ico {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1280px) {
+  .nv-ico {
+    display: inline-flex;
+  }
+
+  .nimbus-item {
+    height: 36px;
+    padding: 0px 14px;
+    gap: 6px;
+  }
+}
+
+.nv-door {
+  fill: transparent;
+}
+
+/* View Transition & Keyframes */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-slide-up {
+  animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running slideUp;
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e52;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 9999px;
+  border: 1px solid rgba(191, 219, 254, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ============================================================================
+   OPENING INTRO SPLASH & STAGGERED LANDING PAGE ENTRANCE ANIMATIONS
+   ============================================================================ */
+@keyframes introLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.88);
+    filter: blur(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes introFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroRiseSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroNavDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroTvPop {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(0.86);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-intro-logo {
+  animation: introLogoReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-intro-fade-up {
+  animation: introFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.landing-hidden {
+  opacity: 0;
+}
+
+.landing-nav-enter {
+  animation: heroNavDrop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-hero-enter {
+  animation: heroRiseSpring 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-tv-enter {
+  animation: heroTvPop 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-intro-logo,
+  .animate-intro-fade-up,
+  .landing-nav-enter,
+  .landing-hero-enter,
+  .landing-tv-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

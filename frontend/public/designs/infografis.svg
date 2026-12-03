@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#27245c" />
+      <stop offset="100%" stop-color="#8b7cff" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b7cff" />
+      <stop offset="100%" stop-color="#ff7ab8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" rx="28" fill="url(#bg3)" />
+  <rect x="110" y="64" width="580" height="432" rx="24" fill="#14141f" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" />
+  <rect x="152" y="106" width="220" height="20" rx="10" fill="#f2f2f7" fill-opacity="0.9" />
+  <rect x="152" y="138" width="320" height="12" rx="6" fill="#9a9ab0" fill-opacity="0.65" />
+  <rect x="152" y="186" width="150" height="130" rx="18" fill="#1d1d2d" />
+  <circle cx="227" cy="251" r="40" stroke="url(#barGrad)" stroke-width="12" />
+  <rect x="325" y="186" width="150" height="130" rx="18" fill="#1d1d2d" />
+  <rect x="352" y="256" width="20" height="40" rx="6" fill="#8b7cff" />
+  <rect x="386" y="226" width="20" height="70" rx="6" fill="#c07bff" />
+  <rect x="420" y="206" width="20" height="90" rx="6" fill="#ff7ab8" />
+  <rect x="498" y="186" width="150" height="130" rx="18" fill="#1d1d2d" />
+  <path d="M520 278 L555 245 L585 262 L626 214" stroke="url(#barGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="152" y="348" width="496" height="104" rx="18" fill="#1d1d2d" />
+  <text x="182" y="394" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#f2f2f7">Infografis Data &amp; Edukasi</text>
+  <text x="182" y="424" font-family="system-ui, sans-serif" font-size="14" fill="#9a9ab0">Placeholder Karya Infografis · Ganti di frontend/public/designs/</text>
+</svg>
