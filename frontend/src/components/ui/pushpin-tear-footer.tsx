@@ -563,8 +563,18 @@ function A({ href, className, label, children, style }: { key?: string | number;
     if (!href || href === "#") e.preventDefault()
   }
   const out = !!href && /^https?:/.test(href)
+  const isPdf = !!href && /\.pdf(\?|$)/i.test(href)
   return (
-    <a href={href || "#"} className={className} aria-label={label} title={label} onClick={onClick} style={style} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a
+      href={href || "#"}
+      className={className}
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      style={style}
+      {...(isPdf ? { download: "CV-Rifki-Rangga-Saputra.pdf" } : {})}
+      {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
     </a>
   )

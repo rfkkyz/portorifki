@@ -232,7 +232,7 @@ function ResumeModal({
           <div className="flex items-center gap-2">
             <a
               href={cvUrl}
-              download
+              download="CV-Rifki-Rangga-Saputra.pdf"
               onClick={() =>
                 toast.info(
                   'Mengunduh CV',

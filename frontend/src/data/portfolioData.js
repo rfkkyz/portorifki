@@ -27,7 +27,6 @@ export const STATIC_PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/rfkkyz',
       whatsappDisplay: '0858-3230-3702',
       whatsappUrl: 'https://wa.me/6285832303702',
-      linkedinUrl: '#',
     },
   },
 

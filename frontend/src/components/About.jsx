@@ -48,7 +48,6 @@ export default function About({ profile, timeline, activities }) {
     profile.contacts?.whatsappDisplay || profile.whatsappDisplay || '0858-3230-3702';
   const whatsappUrl =
     profile.contacts?.whatsappUrl || profile.whatsappUrl || 'https://wa.me/6285832303702';
-  const linkedinUrl = profile.contacts?.linkedinUrl || profile.linkedinUrl || '#kontak';
 
   const paragraphs = profile.bioParagraphs || [
     'Saya memiliki minat pada Frontend Development, pengembangan aplikasi, dan desain grafis, dengan pengalaman merancang desain visual, mengikuti kompetisi desain poster dan infografis, serta mengembangkan aplikasi web.',
@@ -888,17 +887,6 @@ export default function About({ profile, timeline, activities }) {
                         className="col-span-9 font-extrabold text-[#14171f] hover:text-[#1d4ed8] truncate transition-colors"
                       >
                         {whatsappDisplay}
-                      </a>
-                    </div>
-                    <div className="grid grid-cols-12 items-baseline gap-1.5">
-                      <span className="col-span-3 text-right text-[#525866] font-medium">
-                        LinkedIn/
-                      </span>
-                      <a
-                        href={linkedinUrl}
-                        className="col-span-9 font-extrabold text-[#14171f] hover:text-[#1d4ed8] truncate transition-colors"
-                      >
-                        {fullName}
                       </a>
                     </div>
                   </div>

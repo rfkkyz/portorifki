@@ -8,7 +8,6 @@ import {
   ClockIcon,
   CopyIcon,
   GithubIcon,
-  LinkedinIcon,
   MailIcon,
   MapPinIcon,
   SendIcon,
@@ -30,7 +29,6 @@ export default function Contact({ profile }) {
     githubUrl: 'https://github.com/rfkkyz',
     whatsappDisplay: '0858-3230-3702',
     whatsappUrl: 'https://wa.me/6285832303702',
-    linkedinUrl: '#',
   };
 
   const [form, setForm] = useState({
@@ -121,16 +119,6 @@ export default function Contact({ profile }) {
       window.setTimeout(() => setCopiedWa(false), 2500);
     } catch {
       toast.error('Gagal Menyalin', 'Silakan salin nomor secara manual.');
-    }
-  };
-
-  const handleLinkedinClick = (e) => {
-    if (!contacts.linkedinUrl || contacts.linkedinUrl === '#') {
-      e.preventDefault();
-      toast.info(
-        'Placeholder LinkedIn',
-        'Tautan LinkedIn masih berupa placeholder. Perbarui kolom linkedin_url pada tabel profile.'
-      );
     }
   };
 
